@@ -1,0 +1,46 @@
+trigger:
+  branches:
+    include:
+      - master
+
+pr:
+  branches:
+    include:
+      - master
+
+pool:
+  name: "Applied DevOps Pool"
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+
+  - script: |
+      java -version
+      ./mvnw -version || mvn -version
+    displayName: "Show Java & Maven versions"
+
+  - script: |
+      chmod +x mvnw || true
+      ./mvnw -B clean test || mvn -B clean test
+    displayName: "Build & Test"
+
+  - script: |
+      chmod +x mvnw || true
+      ./mvnw -B package -DskipTests || mvn -B package -DskipTests
+    displayName: "Package"
+
+  - task: CopyFiles@2
+    displayName: "Stage JAR"
+    inputs:
+      SourceFolder: "$(Build.SourcesDirectory)"
+      Contents: |
+        **/target/*.jar
+      TargetFolder: "$(Build.ArtifactStagingDirectory)"
+
+  - task: PublishBuildArtifacts@1
+    displayName: "Publish JAR artifact"
+    inputs:
+      PathtoPublish: "$(Build.ArtifactStagingDirectory)"
+      ArtifactName: "app-jar"
+      publishLocation: "Container"

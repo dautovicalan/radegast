@@ -1,3 +1,5 @@
 FROM amazoncorretto:17-alpine3.19
-COPY client/target/*.jar app.jar
-ENTRYPOINT ["java", "-jar", "app.jar"]
+WORKDIR /app
+COPY app.jar /app/app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

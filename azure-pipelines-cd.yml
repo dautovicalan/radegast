@@ -1,0 +1,41 @@
+trigger: none
+
+resources:
+  pipelines:
+    - pipeline: ci
+      source: "CI"
+      trigger:
+        branches:
+          include:
+            - master
+
+pool:
+  name: "Applied DevOps Pool"
+
+variables:
+  dockerHubRepo: "alandautovic/radegast-app"
+
+steps:
+  - download: ci
+    artifact: app-jar
+    displayName: "Download JAR artifact from CI"
+
+  - script: |
+      set -e
+      echo "Artifacts folder:"
+      ls -la "$(Pipeline.Workspace)/ci/app-jar"
+      cp "$(Pipeline.Workspace)/ci/app-jar/"*.jar "$(Build.SourcesDirectory)/app.jar"
+      ls -la "$(Build.SourcesDirectory)/app.jar"
+    displayName: "Prepare app.jar for Docker build"
+
+  - task: Docker@2
+    displayName: "Build and push image to Docker Hub"
+    inputs:
+      containerRegistry: "DockerHub"
+      repository: "$(dockerHubRepo)"
+      command: "buildAndPush"
+      Dockerfile: "$(Build.SourcesDirectory)/Dockerfile"
+      buildContext: "$(Build.SourcesDirectory)"
+      tags: |
+        $(Build.BuildId)
+        latest
