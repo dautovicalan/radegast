@@ -24,7 +24,7 @@ steps:
       set -e
       echo "Artifacts folder:"
       ls -la "$(Pipeline.Workspace)/ci/app-jar"
-      cp "$(Pipeline.Workspace)/ci/app-jar/"*.jar "$(Build.SourcesDirectory)/app.jar"
+      cp "$(Pipeline.Workspace)/ci/app-jar/target/"*.jar "$(Build.SourcesDirectory)/app.jar"
       ls -la "$(Build.SourcesDirectory)/app.jar"
     displayName: "Prepare app.jar for Docker build"
 
