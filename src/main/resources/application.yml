@@ -8,6 +8,12 @@ logging:
     console: '%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(%-40.40logger{39}){cyan}
       %clr(:){faint} %m%n%wEx'
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ["prometheus"]
+
 
 spring:
   application:
