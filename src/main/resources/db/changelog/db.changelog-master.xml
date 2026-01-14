@@ -3,4 +3,167 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd"
                    logicalFilePath="liquibase-radegast.xml">
+
+    <changeSet id="1" author="radegast">
+        <createTable tableName="students">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="student_id" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="date_of_birth" type="DATE"/>
+            <column name="enrollment_date" type="DATE"/>
+            <column name="phone_number" type="VARCHAR(20)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="radegast">
+        <createTable tableName="teachers">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="employee_id" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="department" type="VARCHAR(255)"/>
+            <column name="phone_number" type="VARCHAR(20)"/>
+            <column name="specialization" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="radegast">
+        <createTable tableName="courses">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="course_code" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="course_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="credits" type="INTEGER"/>
+            <column name="capacity" type="INTEGER"/>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+            <column name="status" type="VARCHAR(50)" defaultValue="ACTIVE"/>
+            <column name="schedule" type="VARCHAR(255)"/>
+            <column name="prerequisites" type="VARCHAR(255)"/>
+            <column name="teacher_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="courses"
+                                 baseColumnNames="teacher_id"
+                                 referencedTableName="teachers"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_courses_teacher"/>
+    </changeSet>
+
+    <changeSet id="4" author="radegast">
+        <createTable tableName="enrollments">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="course_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enrollment_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(50)" defaultValue="ACTIVE"/>
+            <column name="completion_date" type="TIMESTAMP"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="enrollments"
+                                 baseColumnNames="student_id"
+                                 referencedTableName="students"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_enrollments_student"/>
+        <addForeignKeyConstraint baseTableName="enrollments"
+                                 baseColumnNames="course_id"
+                                 referencedTableName="courses"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_enrollments_course"/>
+        <addUniqueConstraint tableName="enrollments"
+                             columnNames="student_id, course_id"
+                             constraintName="uk_enrollments_student_course"/>
+    </changeSet>
+
+    <changeSet id="5" author="radegast">
+        <createTable tableName="assessments">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="type" type="VARCHAR(50)"/>
+            <column name="course_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="max_score" type="DOUBLE"/>
+            <column name="due_date" type="TIMESTAMP"/>
+            <column name="weight" type="INTEGER"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="assessments"
+                                 baseColumnNames="course_id"
+                                 referencedTableName="courses"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_assessments_course"/>
+    </changeSet>
+
+    <changeSet id="6" author="radegast">
+        <createTable tableName="grades">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="assessment_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="score" type="DOUBLE"/>
+            <column name="feedback" type="VARCHAR(1000)"/>
+            <column name="submitted_at" type="TIMESTAMP"/>
+            <column name="graded_at" type="TIMESTAMP"/>
+            <column name="status" type="VARCHAR(50)" defaultValue="PENDING"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="grades"
+                                 baseColumnNames="student_id"
+                                 referencedTableName="students"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_grades_student"/>
+        <addForeignKeyConstraint baseTableName="grades"
+                                 baseColumnNames="assessment_id"
+                                 referencedTableName="assessments"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_grades_assessment"/>
+        <addUniqueConstraint tableName="grades"
+                             columnNames="student_id, assessment_id"
+                             constraintName="uk_grades_student_assessment"/>
+    </changeSet>
+
 </databaseChangeLog>

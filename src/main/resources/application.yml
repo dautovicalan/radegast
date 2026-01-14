@@ -1,7 +1,7 @@
 server:
   servlet:
     context-path: /api/v1
-  port: 8085
+  port: 8080
 
 logging:
   pattern:

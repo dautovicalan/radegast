@@ -16,17 +16,7 @@ variables:
   dockerHubRepo: "alandautovic/radegast-app"
 
 steps:
-  - download: ci
-    artifact: app-jar
-    displayName: "Download JAR artifact from CI"
-
-  - script: |
-      set -e
-      echo "Artifacts folder:"
-      ls -la "$(Pipeline.Workspace)/ci/app-jar"
-      cp "$(Pipeline.Workspace)/ci/app-jar/target/"*.jar "$(Build.SourcesDirectory)/app.jar"
-      ls -la "$(Build.SourcesDirectory)/app.jar"
-    displayName: "Prepare app.jar for Docker build"
+  - checkout: self
 
   - task: Docker@2
     displayName: "Build and push image to Docker Hub"
