@@ -30,6 +30,7 @@ public class AssessmentService {
         log.info("Creating assessment for course {}", course);
         Assessment assessment = mapToEntity(request, course);
         Assessment saved = assessmentRepository.save(assessment);
+        log.info("Saved assessment {}", saved);
         return mapToResponse(saved);
     }
 
