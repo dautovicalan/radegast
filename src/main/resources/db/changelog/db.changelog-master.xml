@@ -166,4 +166,217 @@
                              constraintName="uk_grades_student_assessment"/>
     </changeSet>
 
+    <changeSet id="7" author="radegast" context="dev">
+        <insert tableName="teachers">
+            <column name="id" value="1"/>
+            <column name="first_name" value="John"/>
+            <column name="last_name" value="Smith"/>
+            <column name="email" value="john.smith@university.edu"/>
+            <column name="employee_id" value="EMP001"/>
+            <column name="department" value="Computer Science"/>
+            <column name="phone_number" value="+385911234567"/>
+            <column name="specialization" value="Software Engineering"/>
+        </insert>
+        <insert tableName="teachers">
+            <column name="id" value="2"/>
+            <column name="first_name" value="Maria"/>
+            <column name="last_name" value="Garcia"/>
+            <column name="email" value="maria.garcia@university.edu"/>
+            <column name="employee_id" value="EMP002"/>
+            <column name="department" value="Mathematics"/>
+            <column name="phone_number" value="+385912345678"/>
+            <column name="specialization" value="Applied Mathematics"/>
+        </insert>
+
+        <insert tableName="students">
+            <column name="id" value="1"/>
+            <column name="first_name" value="Ana"/>
+            <column name="last_name" value="Horvat"/>
+            <column name="email" value="ana.horvat@student.edu"/>
+            <column name="student_id" value="STU001"/>
+            <column name="date_of_birth" value="2000-05-15"/>
+            <column name="enrollment_date" value="2023-09-01"/>
+            <column name="phone_number" value="+385981234567"/>
+        </insert>
+        <insert tableName="students">
+            <column name="id" value="2"/>
+            <column name="first_name" value="Ivan"/>
+            <column name="last_name" value="Kovac"/>
+            <column name="email" value="ivan.kovac@student.edu"/>
+            <column name="student_id" value="STU002"/>
+            <column name="date_of_birth" value="2001-03-22"/>
+            <column name="enrollment_date" value="2023-09-01"/>
+            <column name="phone_number" value="+385982345678"/>
+        </insert>
+        <insert tableName="students">
+            <column name="id" value="3"/>
+            <column name="first_name" value="Petra"/>
+            <column name="last_name" value="Novak"/>
+            <column name="email" value="petra.novak@student.edu"/>
+            <column name="student_id" value="STU003"/>
+            <column name="date_of_birth" value="2000-11-08"/>
+            <column name="enrollment_date" value="2023-09-01"/>
+            <column name="phone_number" value="+385983456789"/>
+        </insert>
+
+        <insert tableName="courses">
+            <column name="id" value="1"/>
+            <column name="course_code" value="CS101"/>
+            <column name="course_name" value="Introduction to Programming"/>
+            <column name="description" value="Fundamentals of programming using Java"/>
+            <column name="credits" value="6"/>
+            <column name="capacity" value="30"/>
+            <column name="start_date" value="2024-02-01"/>
+            <column name="end_date" value="2024-06-15"/>
+            <column name="status" value="ACTIVE"/>
+            <column name="schedule" value="Mon/Wed 10:00-12:00"/>
+            <column name="teacher_id" value="1"/>
+        </insert>
+        <insert tableName="courses">
+            <column name="id" value="2"/>
+            <column name="course_code" value="CS201"/>
+            <column name="course_name" value="Data Structures and Algorithms"/>
+            <column name="description" value="Advanced data structures and algorithm design"/>
+            <column name="credits" value="6"/>
+            <column name="capacity" value="25"/>
+            <column name="start_date" value="2024-02-01"/>
+            <column name="end_date" value="2024-06-15"/>
+            <column name="status" value="ACTIVE"/>
+            <column name="schedule" value="Tue/Thu 14:00-16:00"/>
+            <column name="prerequisites" value="CS101"/>
+            <column name="teacher_id" value="1"/>
+        </insert>
+        <insert tableName="courses">
+            <column name="id" value="3"/>
+            <column name="course_code" value="MATH101"/>
+            <column name="course_name" value="Calculus I"/>
+            <column name="description" value="Introduction to differential and integral calculus"/>
+            <column name="credits" value="5"/>
+            <column name="capacity" value="35"/>
+            <column name="start_date" value="2024-02-01"/>
+            <column name="end_date" value="2024-06-15"/>
+            <column name="status" value="ACTIVE"/>
+            <column name="schedule" value="Mon/Wed/Fri 08:00-09:30"/>
+            <column name="teacher_id" value="2"/>
+        </insert>
+
+        <insert tableName="enrollments">
+            <column name="id" value="1"/>
+            <column name="student_id" value="1"/>
+            <column name="course_id" value="1"/>
+            <column name="enrollment_date" value="2024-01-15 10:00:00"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="enrollments">
+            <column name="id" value="2"/>
+            <column name="student_id" value="1"/>
+            <column name="course_id" value="3"/>
+            <column name="enrollment_date" value="2024-01-15 10:30:00"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="enrollments">
+            <column name="id" value="3"/>
+            <column name="student_id" value="2"/>
+            <column name="course_id" value="1"/>
+            <column name="enrollment_date" value="2024-01-16 09:00:00"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="enrollments">
+            <column name="id" value="4"/>
+            <column name="student_id" value="2"/>
+            <column name="course_id" value="2"/>
+            <column name="enrollment_date" value="2024-01-16 09:30:00"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="enrollments">
+            <column name="id" value="5"/>
+            <column name="student_id" value="3"/>
+            <column name="course_id" value="1"/>
+            <column name="enrollment_date" value="2024-01-17 11:00:00"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+
+        <insert tableName="assessments">
+            <column name="id" value="1"/>
+            <column name="title" value="Java Basics Quiz"/>
+            <column name="description" value="Quiz covering variables, loops, and conditionals"/>
+            <column name="type" value="QUIZ"/>
+            <column name="course_id" value="1"/>
+            <column name="max_score" value="100"/>
+            <column name="due_date" value="2024-03-01 23:59:00"/>
+            <column name="weight" value="15"/>
+        </insert>
+        <insert tableName="assessments">
+            <column name="id" value="2"/>
+            <column name="title" value="OOP Assignment"/>
+            <column name="description" value="Implement a simple class hierarchy"/>
+            <column name="type" value="ASSIGNMENT"/>
+            <column name="course_id" value="1"/>
+            <column name="max_score" value="100"/>
+            <column name="due_date" value="2024-04-01 23:59:00"/>
+            <column name="weight" value="25"/>
+        </insert>
+        <insert tableName="assessments">
+            <column name="id" value="3"/>
+            <column name="title" value="Midterm Exam"/>
+            <column name="description" value="Comprehensive exam covering first half of course"/>
+            <column name="type" value="EXAM"/>
+            <column name="course_id" value="1"/>
+            <column name="max_score" value="100"/>
+            <column name="due_date" value="2024-04-15 12:00:00"/>
+            <column name="weight" value="30"/>
+        </insert>
+        <insert tableName="assessments">
+            <column name="id" value="4"/>
+            <column name="title" value="Calculus Quiz 1"/>
+            <column name="description" value="Limits and derivatives"/>
+            <column name="type" value="QUIZ"/>
+            <column name="course_id" value="3"/>
+            <column name="max_score" value="50"/>
+            <column name="due_date" value="2024-03-10 23:59:00"/>
+            <column name="weight" value="20"/>
+        </insert>
+
+        <insert tableName="grades">
+            <column name="id" value="1"/>
+            <column name="student_id" value="1"/>
+            <column name="assessment_id" value="1"/>
+            <column name="score" value="85"/>
+            <column name="feedback" value="Good understanding of basics. Review loop syntax."/>
+            <column name="submitted_at" value="2024-02-28 22:30:00"/>
+            <column name="graded_at" value="2024-03-02 14:00:00"/>
+            <column name="status" value="GRADED"/>
+        </insert>
+        <insert tableName="grades">
+            <column name="id" value="2"/>
+            <column name="student_id" value="2"/>
+            <column name="assessment_id" value="1"/>
+            <column name="score" value="92"/>
+            <column name="feedback" value="Excellent work!"/>
+            <column name="submitted_at" value="2024-02-28 20:15:00"/>
+            <column name="graded_at" value="2024-03-02 14:30:00"/>
+            <column name="status" value="GRADED"/>
+        </insert>
+        <insert tableName="grades">
+            <column name="id" value="3"/>
+            <column name="student_id" value="3"/>
+            <column name="assessment_id" value="1"/>
+            <column name="score" value="78"/>
+            <column name="feedback" value="Good effort. Need more practice with conditionals."/>
+            <column name="submitted_at" value="2024-03-01 23:45:00"/>
+            <column name="graded_at" value="2024-03-02 15:00:00"/>
+            <column name="status" value="LATE"/>
+        </insert>
+        <insert tableName="grades">
+            <column name="id" value="4"/>
+            <column name="student_id" value="1"/>
+            <column name="assessment_id" value="4"/>
+            <column name="score" value="45"/>
+            <column name="feedback" value="Great work on derivatives!"/>
+            <column name="submitted_at" value="2024-03-09 18:00:00"/>
+            <column name="graded_at" value="2024-03-11 10:00:00"/>
+            <column name="status" value="GRADED"/>
+        </insert>
+    </changeSet>
+
 </databaseChangeLog>
