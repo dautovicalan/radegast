@@ -7,6 +7,7 @@ import hr.algebra.radegast.dto.AssessmentResponse;
 import hr.algebra.radegast.repository.AssessmentRepository;
 import hr.algebra.radegast.repository.CourseRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class AssessmentService {
 
     private final AssessmentRepository assessmentRepository;
@@ -25,6 +27,7 @@ public class AssessmentService {
         Course course = courseRepository.findById(request.getCourseId())
                 .orElseThrow(() -> new IllegalArgumentException("Course not found with id: " + request.getCourseId()));
 
+        log.info("Creating assessment for course {}", course);
         Assessment assessment = mapToEntity(request, course);
         Assessment saved = assessmentRepository.save(assessment);
         return mapToResponse(saved);
