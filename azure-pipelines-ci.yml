@@ -18,12 +18,23 @@ steps:
   - script: |
       java -version
       ./mvnw -version || mvn -version
-    displayName: "Show Java & Maven versions"
+      docker --version
+    displayName: "Show Java, Maven & Docker versions"
 
   - script: |
       chmod +x mvnw || true
-      ./mvnw -B clean test || mvn -B clean test
-    displayName: "Build & Test"
+      ./mvnw -B clean verify || mvn -B clean verify
+    displayName: "Build & Test (Unit + Integration)"
+
+  - task: PublishTestResults@2
+    displayName: "Publish Test Results"
+    condition: always()
+    inputs:
+      testResultsFormat: "JUnit"
+      testResultsFiles: |
+        **/target/surefire-reports/*.xml
+        **/target/failsafe-reports/*.xml
+      failTaskOnFailedTests: true
 
   - script: |
       chmod +x mvnw || true
