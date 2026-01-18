@@ -18,9 +18,7 @@ class CourseApiIntegrationTest extends BaseIntegrationTest {
     private Long teacherId;
 
     @BeforeEach
-    void setUp() {
-        super.setUpRestAssured();
-
+    void testSetUp() {
         TeacherRequest teacherRequest = new TeacherRequest();
         teacherRequest.setFirstName("Course");
         teacherRequest.setLastName("Teacher");
