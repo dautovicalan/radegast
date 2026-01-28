@@ -16,9 +16,6 @@ Here I am going to demonstrate merge conflicts, branching problems and explain h
    - Resolution: I advised the developer to always pull the latest changes from the main branch before creating a new feature branch. In this case, I helped the developer rebase their feature branch onto the latest main branch to incorporate the recent changes. After resolving any conflicts that arose during the rebase, we tested the code to ensure everything functioned correctly before merging the feature branch back into the main branch.
    - Overall, effective communication and adherence to best practices in version control helped us resolve these issues efficiently.
 
-## Learning Outcome 3
-
-
 ## Learning Outcome 4
 Continuous Integration (CI) is important for this project because it helps keep the code stable and reduces errors as the application grows. With CI, the project is automatically built and tested every time new code is added.
 
