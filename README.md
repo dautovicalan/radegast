@@ -24,7 +24,6 @@ CI improves the development workflow by giving fast feedback to developers. Inst
 CI also supports teamwork by making sure that everyone’s changes are tested in the same way. This helps avoid integration problems and ensures that the code works correctly for all team members.
 
 ## Learning Outcome 5
-Agent token: 9JlWb3uXvnhJyNBfWKw1zsrxFoxUyGKPe5G1JNlUmUyAjt8uPQpLJQQJ99CAACAAAAALl7jIAAASAZDO2c0U
 ./run.sh to start the agent defined in the pool of self hosted agents.
 
 ## Learning Outcome 6
